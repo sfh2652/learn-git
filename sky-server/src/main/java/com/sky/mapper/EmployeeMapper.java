@@ -5,6 +5,7 @@ import com.sky.dto.EmployeePageQueryDTO;
 import com.sky.entity.Employee;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 
 import javax.xml.validation.Validator;
@@ -34,4 +35,9 @@ public interface EmployeeMapper {
      **/
 
     Page<Employee> pageQuery(EmployeePageQueryDTO employeePageQueryDTO);
+/**
+     * 修改员工属性（启用禁用）
+     * @param employee
+     */
+    void update(@Param("employee") Employee employee);
 }
