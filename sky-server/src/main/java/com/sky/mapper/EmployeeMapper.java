@@ -39,5 +39,12 @@ public interface EmployeeMapper {
      * 修改员工属性（启用禁用）
      * @param employee
      */
-    void update(@Param("employee") Employee employee);
+    void update(Employee employee);
+/**
+     * 根据id查询员工
+     * @param id
+     * @return
+     */
+    @Select("select * from employee where id = #{id}")
+    Employee getById(Long id);
 }

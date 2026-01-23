@@ -97,4 +97,20 @@ public class EmployeeController {
         employeeService.startOrStop(status,id);
         return Result.success();
     }
+
+    @GetMapping("/{id}")
+    @ApiOperation(value = "员工查询接口")
+    public Result<Employee> getById(@PathVariable Long id){
+        log.info("员工查询，id：{}",id);
+        Employee employee = employeeService.getById(id);
+        return Result.success(employee);
+    }
+
+    @PutMapping
+    @ApiOperation(value = "员工信息修改接口")
+    public Result update(@RequestBody EmployeeDTO employeeDTO){
+        log.info("员工信息修改，员工数据：{}",employeeDTO);
+        employeeService.update(employeeDTO);
+        return Result.success();
+    }
 }
